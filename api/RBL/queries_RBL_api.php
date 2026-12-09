@@ -90,6 +90,16 @@ function rbl_flagging_poc_opsi(): array
     return $opsi;
 }
 
+// Daftar default Area type (kolom flagging_project_type).
+// Dipakai oleh filter utama (f7) dan oleh achievement pada chart Target vs Achievement.
+function rbl_area_default(): array
+{
+    return [
+        'Rebuild Regular', 'Rebuild Reguler', 'Rebuild CQT', 'Rebuild (Reg & LD)', 'Rebuild QODN',
+        'Rebuild MFD', 'QODN - HW', 'Add Splitter', 'UG',
+    ];
+}
+
 function rbl_filter_opsi(): array
 {
     static $opsi = null;
@@ -269,10 +279,7 @@ function rbl_parse_filters(): array
         $bulanSekarang = date('F');
         $filters['f2'] = [$bulanSekarang];
 
-        $areaDefault = [
-            'Rebuild Regular', 'Rebuild Reguler', 'Rebuild CQT', 'Rebuild (Reg & LD)', 'Rebuild QODN',
-            'Rebuild MFD', 'QODN - HW', 'Add Splitter', 'UG',
-        ];
+        $areaDefault = rbl_area_default();
         $areaOpsi = array_map(function ($o): string {
             return (string) $o['value'];
         }, $opsi['f7']['opsi']);
