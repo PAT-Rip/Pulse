@@ -1,0 +1,151 @@
+/* =========================================================
+   Detail Rebuild (RBL)
+   Memakai ulang seluruh kelas b2s-* dari assets/css/B2S/detail_B2S.css.
+   Berkas ini hanya menambah tata letak khusus RBL.
+========================================================= */
+
+.rbl-detail {
+  --rbl: #2D6A5F;
+  --rbl-soft: rgba(45, 106, 95, .1);
+}
+
+/* ---------- KPI Lastmile & Feeder berdampingan ---------- */
+
+.rbl-kpi-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.rbl-kpi-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1px solid var(--line);
+}
+
+.rbl-kpi-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--rbl);
+}
+
+.rbl-kpi-title::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--rbl);
+}
+
+.rbl-kpi-cards {
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.rbl-kpi-block .b2s-kpi-card {
+  background: #fff;
+  padding: 14px;
+}
+
+.rbl-kpi-block .b2s-kpi-value {
+  font-size: 26px;
+}
+
+.rbl-kpi-closing {
+  margin-top: 18px;
+}
+
+.rbl-kpi-closing .b2s-kpi-card {
+  max-width: 380px;
+}
+
+/* ---------- Penyesuaian kecil ---------- */
+
+.rbl-detail .b2s-card {
+  --k: var(--rbl);
+}
+
+/* ---------- Detail area ---------- */
+
+.area-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.area-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.area-legend .dot {
+  width: 9px;
+  height: 9px;
+}
+
+/* ---------- Responsif ---------- */
+
+@media (max-width: 1100px) {
+  .rbl-kpi-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .rbl-kpi-split {
+    grid-template-columns: 1fr;
+  }
+
+  .rbl-kpi-cards {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .rbl-kpi-block {
+    padding: 12px;
+  }
+
+  .rbl-kpi-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .rbl-kpi-closing .b2s-kpi-card {
+    max-width: none;
+  }
+}
+
+/* ---------- Cetak ---------- */
+
+@media print {
+  .rbl-kpi-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .rbl-kpi-block {
+    background: #fff;
+    border: 1px solid #dfe4ec;
+    padding: 10px;
+  }
+
+  .rbl-kpi-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .rbl-kpi-closing .b2s-kpi-card {
+    max-width: none;
+  }
+}

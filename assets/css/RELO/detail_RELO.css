@@ -1,0 +1,911 @@
+/* =========================================================
+   Ringkasan Relokasi Jabar (RELO)
+   Memakai ulang kelas generik dari assets/css/B2S/detail_B2S.css
+   (side-layout, filter-panel, fgroup, ac-field, b2s-section, ...).
+   Berkas ini hanya menambah tata letak dan visual khusus RELO.
+========================================================= */
+
+.relo-detail {
+  /* Ikuti warna region yang di-set inline lewat --c; burgundy sebagai cadangan. */
+  --relo: var(--c, #7A3B48);
+}
+
+/* ---------- Tab sumber di sidebar ---------- */
+
+.relo-source {
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+}
+
+.relo-source legend {
+  margin-bottom: 7px;
+  padding: 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.relo-source-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.relo-source-tab {
+  position: relative;
+  min-width: 0;
+}
+
+.relo-source-tab input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.relo-source-tab span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 6px 4px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+
+.relo-source-tab:hover span {
+  border-color: var(--relo);
+  color: var(--relo);
+}
+
+.relo-source-tab input:checked + span {
+  border-color: var(--relo);
+  background: var(--relo);
+  color: #fff;
+}
+
+.relo-source-tab input:focus-visible + span {
+  outline: 2px solid var(--relo);
+  outline-offset: 2px;
+}
+
+.relo-filter .btn-reset {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* ---------- Kartu gabungan: donut kiri, bar kanan ---------- */
+
+.relo-gabungan-body {
+  display: grid;
+  grid-template-columns: minmax(230px, .85fr) minmax(0, 1.15fr);
+  gap: 26px;
+  align-items: stretch;
+  margin-top: 6px;
+}
+
+.relo-pane {
+  min-width: 0;
+}
+
+.relo-pane-donut {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 24px;
+  border-right: 1px solid var(--line);
+}
+
+.relo-pane-head h3 {
+  margin: 0 0 2px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.relo-pane-head .label {
+  margin: 0 0 12px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+/* ---------- Donut capaian ---------- */
+
+.relo-donut-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.relo-donut {
+  width: 170px;
+  height: 170px;
+}
+
+.relo-donut-track,
+.relo-donut-seg {
+  fill: none;
+  stroke-width: 9;
+}
+
+.relo-donut-track {
+  stroke: #e9edf3;
+}
+
+.relo-donut-seg {
+  stroke-linecap: butt;
+}
+
+.relo-donut-total {
+  font: 800 13px Inter, "Segoe UI", Arial, sans-serif;
+  fill: var(--ink);
+}
+
+.relo-donut-sub {
+  font: 700 5.5px Inter, "Segoe UI", Arial, sans-serif;
+  letter-spacing: .12em;
+  fill: var(--muted);
+}
+
+/* ---------- Donut kecil: jumlah WO Fishbone & Backbone ---------- */
+
+.relo-donut-cluster {
+  display: grid;
+  grid-template-columns: minmax(70px, 86px) auto minmax(70px, 86px);
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.relo-donut-main {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.relo-donut-mini {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+}
+
+.relo-donut-mini-svg {
+  width: 100%;
+  max-width: 86px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  flex: none;
+}
+
+.relo-donut-mini .relo-donut-track,
+.relo-donut-mini .relo-donut-seg {
+  stroke-width: 7;
+}
+
+.relo-donut-mini-total {
+  font: 800 14px Inter, "Segoe UI", Arial, sans-serif;
+  fill: var(--ink);
+}
+
+.relo-donut-mini-sub {
+  font: 700 6.5px Inter, "Segoe UI", Arial, sans-serif;
+  letter-spacing: .12em;
+  fill: var(--muted);
+}
+
+.relo-donut-mini-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.relo-donut-mini-label i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.relo-donut-mini-pct {
+  font-size: 10px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.relo-donut-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.relo-donut-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.relo-donut-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.relo-donut-legend strong {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.relo-leg-pct {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--relo);
+}
+
+/* ---------- Bar persentase general status ---------- */
+
+.relo-status-bars {
+  display: grid;
+  gap: 10px;
+  max-height: 360px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0 4px 0 0;
+  list-style: none;
+}
+
+.relo-status-bar {
+  min-width: 0;
+}
+
+.relo-bar-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+  font-size: 11px;
+}
+
+.relo-bar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.relo-bar-angka {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.relo-bar-angka strong {
+  color: var(--ink);
+}
+
+.relo-bar-angka em {
+  min-width: 38px;
+  text-align: right;
+  font-style: normal;
+  font-weight: 800;
+  color: var(--relo);
+}
+
+.relo-bar-track {
+  height: 9px;
+  border-radius: 999px;
+  background: #e9edf3;
+  overflow: hidden;
+}
+
+.relo-bar-fill {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 999px;
+}
+
+/* ---------- Pivot status × vendor ---------- */
+
+.relo-pivot .table-scroll {
+  max-height: 68vh;
+}
+
+/* ---------- List WO: bekukan kolom WO ID ---------- */
+
+.relo-list + .relo-list {
+  margin-top: 18px;
+}
+
+.relo-list .table-scroll {
+  max-height: 68vh;
+}
+
+.relo-list-bagian + .relo-list-bagian {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.relo-list-judul {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.relo-list-judul h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--relo);
+}
+
+.relo-table th,
+.relo-table td {
+  white-space: nowrap;
+}
+
+.relo-list .dt-freeze th:first-child,
+.relo-list .dt-freeze td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 130px;
+  background: #fff;
+  box-shadow: 1px 0 0 var(--line);
+}
+
+.relo-list .dt-freeze thead th:first-child {
+  z-index: 4;
+  background: #f3f5f9;
+}
+
+.relo-list .dt-freeze tbody tr:nth-child(even) td:first-child {
+  background: #fafbfd;
+}
+
+.relo-list .dt-freeze tbody tr:hover td:first-child {
+  background: #f2f6fb;
+}
+
+.relo-kolom-wo_id {
+  min-width: 130px;
+}
+
+.relo-sumber {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.relo-sumber-backbone {
+  background: #f7eaed;
+  color: var(--relo);
+}
+
+.relo-sumber-fishbone {
+  background: #eef1f5;
+  color: #52606D;
+}
+
+.relo-table .relo-selesai {
+  font-weight: 800;
+  color: var(--relo);
+}
+
+/* ---------- Responsif ---------- */
+
+@media (max-width: 900px) {
+  .relo-gabungan-body {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .relo-pane-donut {
+    padding: 0 0 18px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .relo-status-bars {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 560px) {
+  .relo-donut {
+    width: 150px;
+    height: 150px;
+  }
+
+  .relo-donut-cluster {
+    grid-template-columns: 64px auto 64px;
+    gap: 6px;
+  }
+
+  .relo-donut-mini-svg {
+    max-width: 68px;
+  }
+
+  .relo-bar-label,
+  .relo-bar-meta {
+    font-size: 10px;
+  }
+}
+
+@media print {
+  .relo-gabungan-body {
+    grid-template-columns: minmax(230px, .85fr) minmax(0, 1.15fr);
+  }
+
+  .relo-pane-donut {
+    padding-right: 24px;
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+  }
+
+  .relo-status-bars {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+/* ---------- Detail Area: tata letak sama dengan DEC/HFC ---------- */
+
+.relo-area .table-scroll {
+  max-height: 68vh;
+}
+
+.relo-area .dt-freeze th:first-child,
+.relo-area .dt-freeze td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 130px;
+  background: #fff;
+  box-shadow: 1px 0 0 var(--line);
+}
+
+.relo-area .dt-freeze thead th:first-child {
+  z-index: 4;
+  background: #f3f5f9;
+}
+
+.relo-area .dt-freeze tbody tr:nth-child(even) td:first-child {
+  background: #fafbfd;
+}
+
+.relo-area .dt-freeze tbody tr:hover td:first-child {
+  background: #f2f6fb;
+}
+
+.relo-area-head {
+  padding-bottom: 14px;
+}
+
+.relo-area-head .b2s-section-head {
+  align-items: center;
+}
+
+.relo-area-kembali {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 10px;
+  color: var(--c);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.relo-area-kembali:hover {
+  text-decoration: underline;
+}
+
+.fopt-kosong {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 6px 0;
+}
+
+/* ---------- Detail Area: Area details kiri, Progress kanan ---------- */
+
+.relo-area-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.relo-area-detail-grid > .b2s-section {
+  min-width: 0;
+}
+
+.relo-progress-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fafbfd;
+}
+
+.relo-progress-total span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+.relo-progress-total strong {
+  display: block;
+  margin-top: 2px;
+  color: var(--c);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.relo-progress-total p {
+  margin: 0;
+  max-width: 180px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted);
+  text-align: right;
+}
+
+.relo-progress-group {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.relo-progress-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.relo-progress-group-head h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.relo-progress-group-head > span {
+  color: var(--c);
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.relo-progress-group .area-bar-head {
+  align-items: baseline;
+  gap: 24px;
+}
+
+.relo-progress-group .area-bar-head > b {
+  color: var(--ink);
+}
+
+.relo-progress-group .area-bar-head strong {
+  margin-left: auto;
+  padding-left: 10px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.relo-area-progress .area-track > .relo-bagian {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+}
+
+.relo-area-progress .area-track > .relo-bagian > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.relo-bar-ket {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.relo-progress-subtotal {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.relo-progress-subtotal strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.area-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.area-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.area-legend .dot {
+  width: 9px;
+  height: 9px;
+}
+
+.relo-area-legend {
+  margin: 18px 0 0;
+}
+
+@media (max-width: 760px) {
+  .relo-area-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+/* ---------- Detail Area: Construction & Document Information ---------- */
+
+.relo-area-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, .7fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+.relo-area-cards > .b2s-section {
+  min-width: 0;
+}
+
+.relo-area-konstruksi .table-scroll {
+  max-height: none;
+}
+
+.relo-area-konstruksi .dt-progress th,
+.relo-area-konstruksi .dt-progress td {
+  padding: 8px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .relo-area-cards {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+/* ---------- Detail Area: kolom kiri (Area details + Construction progress) ---------- */
+
+.relo-area-kiri {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.relo-area-kiri .relo-area-progress-table .table-scroll {
+  max-height: none;
+}
+
+.relo-area-kiri .dt-progress th,
+.relo-area-kiri .dt-progress td {
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+.relo-area-kiri .dt-progress th:first-child,
+.relo-area-kiri .dt-progress td:first-child {
+  min-width: 96px;
+  white-space: normal;
+}
+
+/* ---------- Detail Area Backbone: Construction progress (ringkasan + kapasitas kabel) ---------- */
+
+.relo-bb-ringkas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.relo-bb-angka {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fafbfd;
+  min-width: 0;
+}
+
+.relo-bb-angka span,
+.relo-bb-progress-head span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+.relo-bb-angka strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.relo-bb-progress {
+  margin-top: 16px;
+}
+
+.relo-bb-progress-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.relo-bb-progress-head strong {
+  color: var(--c);
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.relo-bb-track {
+  height: 10px;
+  border-radius: 999px;
+  background: #e4e9f0;
+  overflow: hidden;
+}
+
+.relo-bb-track > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--c);
+}
+
+.relo-bb-sub {
+  margin: 18px 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.relo-bb-kap-wrap {
+  container-type: inline-size;
+}
+
+.relo-bb-kap {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@container (min-width: 480px) {
+  .relo-bb-kap {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.relo-bb-kotak {
+  padding: 10px 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-align: center;
+  min-width: 0;
+}
+
+.relo-bb-kotak span {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.relo-bb-kotak strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.relo-bb-kotak.kosong {
+  border-style: dashed;
+}
+
+.relo-bb-kotak.kosong span,
+.relo-bb-kotak.kosong strong {
+  color: #9aa5b1;
+  font-weight: 600;
+}
+
+/* ---------- Detail Area Backbone: Construction Information + Document Information berdampingan ---------- */
+
+.relo-bb-info-wrap {
+  container-type: inline-size;
+}
+
+.relo-bb-info-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+@container (min-width: 520px) {
+  .relo-bb-info-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.relo-bb-info-pair > .b2s-section {
+  min-width: 0;
+}
+
+.relo-bb-info-pair .area-grid {
+  grid-template-columns: 1fr;
+}

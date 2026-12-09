@@ -1,0 +1,5 @@
+# Folder internal: file PHP tidak boleh diakses langsung dari browser.
+# URL bersih (tanpa .php) tetap diteruskan ke index.php oleh .htaccess di root.
+<FilesMatch "\.(php|phtml|phar)$">
+    Require all denied
+</FilesMatch>

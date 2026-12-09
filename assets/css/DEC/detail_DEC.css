@@ -1,0 +1,536 @@
+/* =========================================================
+   Detail Decarbonization (DEC)
+   Memakai ulang kelas generik dari assets/css/B2S/detail_B2S.css
+   (side-layout, filter-panel, fgroup, ac-field, b2s-section, ...).
+   Berkas ini hanya menambah tata letak dan visual khusus DEC.
+========================================================= */
+
+.dec-detail {
+  --dec: #4B4A82;
+}
+
+/* ---------- Kartu gabungan: donut kiri, bar kanan ---------- */
+
+.dec-gabungan-body {
+  display: grid;
+  grid-template-columns: minmax(230px, .85fr) minmax(0, 1.15fr);
+  gap: 26px;
+  align-items: stretch;
+  margin-top: 6px;
+}
+
+.dec-pane {
+  min-width: 0;
+}
+
+.dec-pane-donut {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 24px;
+  border-right: 1px solid var(--line);
+}
+
+.dec-pane-head h3 {
+  margin: 0 0 2px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.dec-pane-head .label {
+  margin: 0 0 12px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+/* ---------- Donut sumber WO ---------- */
+
+.dec-donut-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.dec-donut {
+  width: 170px;
+  height: 170px;
+}
+
+.dec-donut-track,
+.dec-donut-seg {
+  fill: none;
+  stroke-width: 9;
+}
+
+.dec-donut-track {
+  stroke: #e9edf3;
+}
+
+.dec-donut-seg {
+  stroke-linecap: butt;
+}
+
+.dec-donut-total {
+  font: 800 13px Inter, "Segoe UI", Arial, sans-serif;
+  fill: var(--ink);
+}
+
+.dec-donut-sub {
+  font: 700 5.5px Inter, "Segoe UI", Arial, sans-serif;
+  letter-spacing: .12em;
+  fill: var(--muted);
+}
+
+.dec-donut-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dec-donut-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.dec-donut-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.dec-donut-legend strong {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.dec-leg-pct {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--c);
+}
+
+/* ---------- Bar persentase general status ---------- */
+
+.dec-status-bars {
+  display: grid;
+  gap: 10px;
+  max-height: 360px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0 4px 0 0;
+  list-style: none;
+}
+
+.dec-status-bar {
+  min-width: 0;
+}
+
+.dec-bar-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+  font-size: 11px;
+}
+
+.dec-bar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.dec-bar-angka {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dec-bar-angka strong {
+  color: var(--ink);
+}
+
+.dec-bar-angka em {
+  min-width: 38px;
+  text-align: right;
+  font-style: normal;
+  font-weight: 800;
+  color: var(--c);
+}
+
+.dec-bar-track {
+  height: 9px;
+  border-radius: 999px;
+  background: #e9edf3;
+  overflow: hidden;
+}
+
+.dec-bar-fill {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 999px;
+}
+
+/* ---------- List Area: bekukan kolom WO ID ---------- */
+
+.dec-list .table-scroll {
+  max-height: 68vh;
+}
+
+.dec-list .dt-freeze th:first-child,
+.dec-list .dt-freeze td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 130px;
+  background: #fff;
+  box-shadow: 1px 0 0 var(--line);
+}
+
+.dec-list .dt-freeze thead th:first-child {
+  z-index: 4;
+  background: #f3f5f9;
+}
+
+.dec-list .dt-freeze tbody tr:nth-child(even) td:first-child {
+  background: #fafbfd;
+}
+
+.dec-list .dt-freeze tbody tr:hover td:first-child {
+  background: #f2f6fb;
+}
+
+/* ---------- Detail Area: bekukan kolom WO ID ---------- */
+
+.dec-area .dt-freeze th:first-child,
+.dec-area .dt-freeze td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 130px;
+  background: #fff;
+  box-shadow: 1px 0 0 var(--line);
+}
+
+.dec-area .dt-freeze thead th:first-child {
+  z-index: 4;
+  background: #f3f5f9;
+}
+
+.dec-area .dt-freeze tbody tr:nth-child(even) td:first-child {
+  background: #fafbfd;
+}
+
+.dec-area .dt-freeze tbody tr:hover td:first-child {
+  background: #f2f6fb;
+}
+
+.fopt-kosong {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 6px 0;
+}
+
+/* ---------- Detail Area: Area details kiri, Progress kanan ---------- */
+
+.dec-area .table-scroll {
+  max-height: 68vh;
+}
+
+.dec-area-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.dec-area-detail-grid > .b2s-section,
+.dec-area-kiri {
+  min-width: 0;
+}
+
+.dec-area-kiri {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dec-area-cards {
+  margin-top: 24px;
+}
+
+.dec-area-kiri .dec-area-progress-table .table-scroll {
+  max-height: none;
+}
+
+.dec-area-kiri .dt-progress th,
+.dec-area-kiri .dt-progress td {
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+.dec-area-kiri .dt-progress th:first-child,
+.dec-area-kiri .dt-progress td:first-child {
+  min-width: 96px;
+  white-space: normal;
+}
+
+.dec-area-head .b2s-section-head {
+  align-items: center;
+}
+
+.dec-area-head {
+  padding-bottom: 14px;
+}
+
+.dec-area-kembali {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 10px;
+  color: var(--c);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.dec-area-kembali:hover {
+  text-decoration: underline;
+}
+
+.dec-progress-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fafbfd;
+}
+
+.dec-progress-total span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+.dec-progress-total strong {
+  display: block;
+  margin-top: 2px;
+  color: var(--c);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.dec-progress-total p {
+  margin: 0;
+  max-width: 180px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted);
+  text-align: right;
+}
+
+.dec-progress-group {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.dec-progress-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dec-progress-group-head h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.dec-progress-group-head > span {
+  color: var(--c);
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.dec-progress-group .label {
+  margin: 4px 0 14px;
+}
+
+.dec-progress-group-head {
+  margin-bottom: 12px;
+}
+
+.dec-progress-group .area-bar-head {
+  align-items: baseline;
+  gap: 24px;
+}
+
+.dec-progress-group .area-bar-head > b {
+  color: var(--ink);
+}
+
+.dec-progress-group .area-bar-head strong {
+  margin-left: auto;
+  padding-left: 10px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.dec-area-progress .area-track > .dec-bagian {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+}
+
+.dec-area-progress .area-track > .dec-bagian > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.dec-area-progress .area-track.dec-track-bagi {
+  display: flex;
+}
+
+.dec-area-progress .dec-track-bagi > .dec-bagian {
+  flex: none;
+}
+
+.dec-area-progress .dec-track-bagi > .dec-bagian:first-child {
+  border-right: 2px solid #e4e9f0;
+}
+
+.dec-area-progress .dec-track-bagi > .dec-bagian:first-child > span {
+  border-radius: 999px 0 0 999px;
+}
+
+.dec-area-progress .dec-track-bagi > .dec-bagian:last-child > span {
+  border-radius: 0 999px 999px 0;
+}
+
+.dec-progress-subtotal {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.dec-progress-subtotal strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.area-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.area-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.area-legend .dot {
+  width: 9px;
+  height: 9px;
+}
+
+.dec-area-legend {
+  margin: 18px 0 0;
+}
+
+/* ---------- Responsif ---------- */
+
+@media (max-width: 760px) {
+  .dec-area-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  .dec-gabungan-body {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .dec-pane-donut {
+    padding: 0 0 18px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .dec-status-bars {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 560px) {
+  .dec-donut {
+    width: 150px;
+    height: 150px;
+  }
+
+  .dec-bar-label,
+  .dec-bar-meta {
+    font-size: 10px;
+  }
+}
+
+@media print {
+  .dec-gabungan-body,
+  .dec-area-detail-grid {
+    grid-template-columns: minmax(230px, 1.2fr) minmax(0, .8fr);
+  }
+
+  .dec-pane-donut {
+    padding-right: 24px;
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+  }
+
+  .dec-status-bars {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+/* ---------- Dua donut (Achievement + WO Source) dalam satu panel ---------- */
+
+.dec-donut-block + .dec-donut-block {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}

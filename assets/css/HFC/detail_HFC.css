@@ -1,0 +1,536 @@
+/* =========================================================
+   Detail HFC Dismantle (HFC)
+   Memakai ulang kelas generik dari assets/css/B2S/detail_B2S.css
+   (side-layout, filter-panel, fgroup, ac-field, b2s-section, ...).
+   Berkas ini hanya menambah tata letak dan visual khusus HFC.
+========================================================= */
+
+.hfc-detail {
+  --hfc: #6A4472;
+}
+
+/* ---------- Kartu gabungan: donut kiri, bar kanan ---------- */
+
+.hfc-gabungan-body {
+  display: grid;
+  grid-template-columns: minmax(230px, .85fr) minmax(0, 1.15fr);
+  gap: 26px;
+  align-items: stretch;
+  margin-top: 6px;
+}
+
+.hfc-pane {
+  min-width: 0;
+}
+
+.hfc-pane-donut {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 24px;
+  border-right: 1px solid var(--line);
+}
+
+.hfc-pane-head h3 {
+  margin: 0 0 2px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.hfc-pane-head .label {
+  margin: 0 0 12px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+/* ---------- Donut sumber WO ---------- */
+
+.hfc-donut-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.hfc-donut {
+  width: 170px;
+  height: 170px;
+}
+
+.hfc-donut-track,
+.hfc-donut-seg {
+  fill: none;
+  stroke-width: 9;
+}
+
+.hfc-donut-track {
+  stroke: #e9edf3;
+}
+
+.hfc-donut-seg {
+  stroke-linecap: butt;
+}
+
+.hfc-donut-total {
+  font: 800 13px Inter, "Segoe UI", Arial, sans-serif;
+  fill: var(--ink);
+}
+
+.hfc-donut-sub {
+  font: 700 5.5px Inter, "Segoe UI", Arial, sans-serif;
+  letter-spacing: .12em;
+  fill: var(--muted);
+}
+
+.hfc-donut-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hfc-donut-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.hfc-donut-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.hfc-donut-legend strong {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.hfc-leg-pct {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--c);
+}
+
+/* ---------- Bar persentase general status ---------- */
+
+.hfc-status-bars {
+  display: grid;
+  gap: 10px;
+  max-height: 360px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0 4px 0 0;
+  list-style: none;
+}
+
+.hfc-status-bar {
+  min-width: 0;
+}
+
+.hfc-bar-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+  font-size: 11px;
+}
+
+.hfc-bar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.hfc-bar-angka {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hfc-bar-angka strong {
+  color: var(--ink);
+}
+
+.hfc-bar-angka em {
+  min-width: 38px;
+  text-align: right;
+  font-style: normal;
+  font-weight: 800;
+  color: var(--c);
+}
+
+.hfc-bar-track {
+  height: 9px;
+  border-radius: 999px;
+  background: #e9edf3;
+  overflow: hidden;
+}
+
+.hfc-bar-fill {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 999px;
+}
+
+/* ---------- List Area: bekukan kolom WO ID ---------- */
+
+.hfc-list .table-scroll {
+  max-height: 68vh;
+}
+
+.hfc-list .dt-freeze th:first-child,
+.hfc-list .dt-freeze td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 130px;
+  background: #fff;
+  box-shadow: 1px 0 0 var(--line);
+}
+
+.hfc-list .dt-freeze thead th:first-child {
+  z-index: 4;
+  background: #f3f5f9;
+}
+
+.hfc-list .dt-freeze tbody tr:nth-child(even) td:first-child {
+  background: #fafbfd;
+}
+
+.hfc-list .dt-freeze tbody tr:hover td:first-child {
+  background: #f2f6fb;
+}
+
+/* ---------- Detail Area: bekukan kolom WO ID ---------- */
+
+.hfc-area .dt-freeze th:first-child,
+.hfc-area .dt-freeze td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 130px;
+  background: #fff;
+  box-shadow: 1px 0 0 var(--line);
+}
+
+.hfc-area .dt-freeze thead th:first-child {
+  z-index: 4;
+  background: #f3f5f9;
+}
+
+.hfc-area .dt-freeze tbody tr:nth-child(even) td:first-child {
+  background: #fafbfd;
+}
+
+.hfc-area .dt-freeze tbody tr:hover td:first-child {
+  background: #f2f6fb;
+}
+
+.fopt-kosong {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 6px 0;
+}
+
+/* ---------- Detail Area: Area details kiri, Progress kanan ---------- */
+
+.hfc-area .table-scroll {
+  max-height: 68vh;
+}
+
+.hfc-area-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.hfc-area-detail-grid > .b2s-section,
+.hfc-area-kiri {
+  min-width: 0;
+}
+
+.hfc-area-kiri {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.hfc-area-cards {
+  margin-top: 24px;
+}
+
+.hfc-area-kiri .hfc-area-progress-table .table-scroll {
+  max-height: none;
+}
+
+.hfc-area-kiri .dt-progress th,
+.hfc-area-kiri .dt-progress td {
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+.hfc-area-kiri .dt-progress th:first-child,
+.hfc-area-kiri .dt-progress td:first-child {
+  min-width: 96px;
+  white-space: normal;
+}
+
+.hfc-area-head .b2s-section-head {
+  align-items: center;
+}
+
+.hfc-area-head {
+  padding-bottom: 14px;
+}
+
+.hfc-area-kembali {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 10px;
+  color: var(--c);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hfc-area-kembali:hover {
+  text-decoration: underline;
+}
+
+.hfc-progress-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fafbfd;
+}
+
+.hfc-progress-total span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+.hfc-progress-total strong {
+  display: block;
+  margin-top: 2px;
+  color: var(--c);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.hfc-progress-total p {
+  margin: 0;
+  max-width: 180px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted);
+  text-align: right;
+}
+
+.hfc-progress-group {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.hfc-progress-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hfc-progress-group-head h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.hfc-progress-group-head > span {
+  color: var(--c);
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.hfc-progress-group .label {
+  margin: 4px 0 14px;
+}
+
+.hfc-progress-group-head {
+  margin-bottom: 12px;
+}
+
+.hfc-progress-group .area-bar-head {
+  align-items: baseline;
+  gap: 24px;
+}
+
+.hfc-progress-group .area-bar-head > b {
+  color: var(--ink);
+}
+
+.hfc-progress-group .area-bar-head strong {
+  margin-left: auto;
+  padding-left: 10px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.hfc-area-progress .area-track > .hfc-bagian {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hfc-area-progress .area-track > .hfc-bagian > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.hfc-area-progress .area-track.hfc-track-bagi {
+  display: flex;
+}
+
+.hfc-area-progress .hfc-track-bagi > .hfc-bagian {
+  flex: none;
+}
+
+.hfc-area-progress .hfc-track-bagi > .hfc-bagian:first-child {
+  border-right: 2px solid #e4e9f0;
+}
+
+.hfc-area-progress .hfc-track-bagi > .hfc-bagian:first-child > span {
+  border-radius: 999px 0 0 999px;
+}
+
+.hfc-area-progress .hfc-track-bagi > .hfc-bagian:last-child > span {
+  border-radius: 0 999px 999px 0;
+}
+
+.hfc-progress-subtotal {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.hfc-progress-subtotal strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.area-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.area-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.area-legend .dot {
+  width: 9px;
+  height: 9px;
+}
+
+.hfc-area-legend {
+  margin: 18px 0 0;
+}
+
+/* ---------- Responsif ---------- */
+
+@media (max-width: 760px) {
+  .hfc-area-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hfc-gabungan-body {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .hfc-pane-donut {
+    padding: 0 0 18px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hfc-status-bars {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 560px) {
+  .hfc-donut {
+    width: 150px;
+    height: 150px;
+  }
+
+  .hfc-bar-label,
+  .hfc-bar-meta {
+    font-size: 10px;
+  }
+}
+
+@media print {
+  .hfc-gabungan-body,
+  .hfc-area-detail-grid {
+    grid-template-columns: minmax(230px, 1.2fr) minmax(0, .8fr);
+  }
+
+  .hfc-pane-donut {
+    padding-right: 24px;
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+  }
+
+  .hfc-status-bars {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+/* ---------- Dua donut (Achievement + WO Source) dalam satu panel ---------- */
+
+.hfc-donut-block + .hfc-donut-block {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
