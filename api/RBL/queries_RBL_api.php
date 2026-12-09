@@ -270,7 +270,7 @@ function rbl_parse_filters(): array
         $filters['f2'] = [$bulanSekarang];
 
         $areaDefault = [
-            'Rebuild Regular', 'Rebuild CQT', 'Rebuild (Reg & LD)', 'Rebuild QODN',
+            'Rebuild Regular', 'Rebuild Reguler', 'Rebuild CQT', 'Rebuild (Reg & LD)', 'Rebuild QODN',
             'Rebuild MFD', 'QODN - HW', 'Add Splitter', 'UG',
         ];
         $areaOpsi = array_map(function ($o): string {
