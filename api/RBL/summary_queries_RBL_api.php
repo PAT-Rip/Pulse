@@ -182,13 +182,14 @@ function rbl_chart_data(array $tahun, array $bulan): array
     // Area type: memakai daftar default yang sama dengan filter utama (f7).
     $phArea = rbl_placeholder(rbl_area_default(), $paramsAch, 'car');
 
+    // Flagging POC: hanya NULL dan '0' (Not POC) yang dihitung sebagai achievement.
     $sqlAch = 'SELECT month_construction AS bulan, COALESCE(SUM(hp_final), 0) AS total
                FROM master_rbl
                WHERE year_cons IN (' . $phYearAch . ')
                  AND month_construction IN (' . $phAngka . ')
                  AND general_status_lm_feeder IN (' . $ach . ')
                  AND flagging_project_type IN (' . $phArea . ')
-                 AND flaging_114k IS NULL
+                 AND (flaging_114k IS NULL OR flaging_114k = \'0\')
                GROUP BY month_construction';
 
     $st = db()->prepare($sqlAch);
