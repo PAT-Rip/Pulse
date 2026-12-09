@@ -93,3 +93,10 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(16,24,40,.16
 .cards-filter .fopt-sep{height:1px;background:var(--line);margin:6px 4px}
 .cards-empty{margin-top:0}
 @media (max-width:640px){.filter-bar{gap:16px}.cards-filter .fgroup{min-width:150px}.cards-filter .foptions{max-width:calc(100vw - 32px)}}
+
+/* Tooltip nilai bar chart (RBL & B2S) - diisi lewat JS di _foot.php dari atribut data-tip */
+.b2s-bar[data-tip]{cursor:pointer;transition:height .2s ease,filter .12s ease}
+.b2s-bar[data-tip]:hover,.b2s-bar[data-tip]:focus-visible{filter:brightness(1.15)}
+.chart-tip{position:fixed;z-index:200;left:0;top:0;max-width:calc(100vw - 16px);padding:6px 10px;border-radius:8px;background:var(--navy);color:#fff;font:600 12px Inter,"Segoe UI",Arial,sans-serif;line-height:1.3;white-space:nowrap;pointer-events:none;box-shadow:0 6px 18px rgba(16,24,40,.28)}
+.chart-tip[hidden]{display:none}
+@media print{.chart-tip{display:none}}

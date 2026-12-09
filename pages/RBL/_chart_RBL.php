@@ -44,19 +44,25 @@ $label = function (string $nama): string {
   <span><i class="dot capaian"></i>Achievement</span>
 </div>
 
-<div class="b2s-bars" role="img" aria-label="Monthly target and achievement chart">
+<div class="b2s-bars" role="group" aria-label="Monthly target and achievement chart">
   <?php foreach ($bulan as $i => $nama):
       $nilaiTarget  = (float) ($target[$i] ?? 0);
       $nilaiAchievement = (float) ($capaian[$i] ?? 0);
+      $tipTarget = 'Target ' . $nama . ': ' . angka($nilaiTarget);
+      $tipAchievement = 'Achievement ' . $nama . ': ' . angka($nilaiAchievement);
   ?>
   <div class="b2s-bar-col">
     <div class="b2s-bar-pair">
       <span class="b2s-bar target"
             style="height:<?= e(number_format($tinggi($nilaiTarget), 1, '.', '')) ?>%"
-            title="Target <?= e($nama) ?>: <?= angka($nilaiTarget) ?>"></span>
+            tabindex="0"
+            aria-label="<?= e($tipTarget) ?>"
+            data-tip="<?= e($tipTarget) ?>"></span>
       <span class="b2s-bar capaian"
             style="height:<?= e(number_format($tinggi($nilaiAchievement), 1, '.', '')) ?>%"
-            title="Achievement <?= e($nama) ?>: <?= angka($nilaiAchievement) ?>"></span>
+            tabindex="0"
+            aria-label="<?= e($tipAchievement) ?>"
+            data-tip="<?= e($tipAchievement) ?>"></span>
     </div>
     <span class="b2s-bar-label"><?= e($label($nama)) ?></span>
   </div>

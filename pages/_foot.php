@@ -31,5 +31,64 @@
   }, true);
 })();
 </script>
+<script>
+// Tooltip nilai bar chart (RBL & B2S): tampil langsung saat hover/fokus pada .b2s-bar[data-tip].
+// Memakai event delegation, jadi tetap bekerja setelah chart dirender ulang lewat fetch.
+(function () {
+  var tip = null;
+
+  function ada() {
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.className = 'chart-tip';
+      tip.setAttribute('role', 'tooltip');
+      tip.hidden = true;
+    }
+    // Saat chart fullscreen, hanya elemen fullscreen yang tampil, jadi tooltip ikut ke sana.
+    var induk = document.fullscreenElement || document.body;
+    if (tip.parentNode !== induk) { induk.appendChild(tip); }
+    return tip;
+  }
+
+  function tampil(el) {
+    var teks = el.getAttribute('data-tip');
+    if (!teks) { return; }
+    var t = ada();
+    t.textContent = teks;
+    t.hidden = false;
+
+    var r = el.getBoundingClientRect();
+    var w = t.offsetWidth;
+    var h = t.offsetHeight;
+    var kiri = r.left + r.width / 2 - w / 2;
+    kiri = Math.max(8, Math.min(kiri, window.innerWidth - w - 8));
+    var atas = r.top - h - 8;
+    if (atas < 8) { atas = r.bottom + 8; }
+    t.style.left = kiri + 'px';
+    t.style.top = atas + 'px';
+  }
+
+  function sembunyi() {
+    if (tip) { tip.hidden = true; }
+  }
+
+  function cari(event) {
+    var n = event.target;
+    return n && n.closest ? n.closest('.b2s-bar[data-tip]') : null;
+  }
+
+  document.addEventListener('mouseover', function (event) {
+    var el = cari(event);
+    if (el) { tampil(el); } else { sembunyi(); }
+  });
+  document.addEventListener('focusin', function (event) {
+    var el = cari(event);
+    if (el) { tampil(el); }
+  });
+  document.addEventListener('focusout', sembunyi);
+  document.addEventListener('scroll', sembunyi, true);
+  window.addEventListener('resize', sembunyi);
+})();
+</script>
 </body>
 </html>
