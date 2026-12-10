@@ -22,7 +22,7 @@ return [
         'rebuild' => ['nama' => 'Rebuild',        'singkatan' => 'RBL', 'warna' => '#2D6A5F', 'aktif' => true, 'basis' => 'Home Pass (HP)'],
         'decarbonization' => ['nama' => 'Decarbonization', 'singkatan' => 'DEC', 'warna' => '#4B4A82', 'aktif' => true, 'ikut_filter' => false, 'basis' => 'Work Order (WO)'],
         'hfc-dismantle' => ['nama' => 'HFC Dismantle', 'singkatan' => 'DSM', 'warna' => '#6A4472', 'aktif' => true, 'ikut_filter' => false, 'basis' => 'Work Order (WO)'],
-        'relokasi' => ['nama' => 'Relocation', 'singkatan' => 'RLO', 'warna' => '#7A3B48', 'aktif' => true, 'ikut_filter' => false, 'basis' => 'Work Order (WO)', 'dinamis' => 'relokasi'],
+        'relokasi' => ['nama' => 'Relocation', 'singkatan' => 'RLO', 'warna' => '#7A3B48', 'aktif' => true, 'ikut_filter' => false, 'basis' => 'Work Order (WO)'],
         'e'       => ['nama' => 'Not configured',  'singkatan' => '–',   'warna' => '#8A6D2B', 'aktif' => false],
     ],
 
@@ -53,26 +53,22 @@ return [
         ],
     ],
 
-    // Relocation: dua universe (master_relocation dan master_backbone) per region.
-    // Target = semua wo_id di kedua tabel; achievement = status selesai sesuai kolom masing-masing.
+    // Relocation: dua universe (master_relocation = Fishbone dan master_backbone = Backbone).
+    // Semua region digabung menjadi SATU kartu Relocation (tidak dipisah per region).
+    // Target = jumlah wo_id di kedua tabel setelah status exclude dibuang.
+    // Achievement = status berawalan 01, 02, atau 03 (01.x sampai 03.x).
     'relokasi_jabar' => [
+        // Hanya cadangan. Halaman Relocation default-nya menampilkan semua region;
+        // ?region=... tetap bisa dipakai untuk membatasi ke satu region.
         'region' => 'Jawa barat',
-        // Status "Achieved" pada donut halaman detail Relocation.
-        // Diambil dari master_backbone.status_bb (dan general_status Fishbone).
         'status' => '01.a. Construction Done (Doc Completed)',
-        // Status yang dihitung sebagai achievement pada kartu ringkasan.
-        'status_achievement_backbone' => [   // master_backbone.status_bb
-            '01.a. Construction Done (Doc Completed)',
-            '02. Documents Preparation',
-            '03. Civil Works Done',
-        ],
-        'status_achievement_fishbone' => [   // master_relocation.general_status
-            '01.a. Construction Done (Doc Completed)',
-            '02. Documents Preparation',
-            '03. Civil Works Done',
-        ],
+        // Awalan status (2 karakter pertama) yang dihitung Achieved.
+        'achievement_awalan' => ['01', '02', '03'],
+        // Status yang TIDAK dihitung (tidak masuk target maupun achievement).
+        'status_exclude_backbone' => ['07. Drop', '08. Not Required'],   // master_backbone.status_bb
+        'status_exclude_fishbone' => ['07. Drop'],                        // master_relocation.general_status
         'types'  => ['SJUT', 'APJATEL', 'Improvement', 'Inisiative'],
-        // Warna kartu per region di halaman Summary. Region yang tidak ada di sini
+        // Warna per region di halaman detail. Region yang tidak ada di sini
         // memakai warna default relocation (#7A3B48).
         'warna_region' => [
             'Jawa barat' => '#7A3B48',

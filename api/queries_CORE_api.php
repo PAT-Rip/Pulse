@@ -207,7 +207,8 @@ function achievement_hfc_dismantle(): float
 }
 
 // Relocation ---------------------------------------------------------------
-// Universe: master_relocation + master_backbone, dikelompokkan per region.
+// Universe: master_relocation (Fishbone) + master_backbone (Backbone).
+// Semua region digabung menjadi satu kartu Relocation di Summary.
 
 // Daftar region yang benar-benar ada di kedua tabel (dipakai untuk validasi URL).
 function relo_region_list(): array
@@ -231,33 +232,33 @@ function relo_region_list(): array
     return $daftar;
 }
 
-// Region default: nilai di config bila masih ada, kalau tidak region pertama di DB.
-function relo_region_default(): string
-{
-    $default = (string) config('relokasi_jabar')['region'];
-    $daftar  = relo_region_list();
-    if (in_array($default, $daftar, true)) {
-        return $default;
-    }
-    return $daftar[0] ?? $default;
-}
-
-// Validasi region dari URL. Nilai yang tidak dikenal dikembalikan ke default.
+// Validasi region dari URL. Kosong atau tidak dikenal = '' (semua region).
+// ?region=NamaRegion yang valid tetap membatasi halaman ke region itu (tautan lama tetap jalan).
 function relo_region_valid(string $region): string
 {
     $region = trim($region);
     if ($region === '') {
-        return relo_region_default();
+        return '';
     }
     foreach (relo_region_list() as $r) {
         if (strcasecmp($r, $region) === 0) {
             return $r;
         }
     }
-    return relo_region_default();
+    return '';
 }
 
-// Warna identitas region (dipakai kartu Summary dan halaman detail Relocation).
+// Pola LIKE untuk kolom region: '' (semua region) -> '%', selain itu dicocokkan persis
+// (karakter khusus LIKE di-escape). Dipakai bersama COALESCE(region, '') LIKE :param.
+function relo_region_pola(string $region): string
+{
+    if (trim($region) === '') {
+        return '%';
+    }
+    return str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $region);
+}
+
+// Warna identitas region (dipakai halaman detail Relocation). Semua region = warna default Relocation.
 function relo_region_warna(string $region): string
 {
     $daftar = (array) (config('relokasi_jabar')['warna_region'] ?? []);
@@ -272,96 +273,69 @@ function relo_region_warna(string $region): string
     return (string) (config('tipe')['relokasi']['warna'] ?? '#7A3B48');
 }
 
-// Target per region: COUNT(wo_id) dari kedua tabel.
-function relo_region_target_map(): array
+// Status yang dikeluarkan dari hitungan. $sumber: 'backbone' (status_bb) atau 'fishbone' (general_status).
+function relo_status_exclude(string $sumber): array
 {
-    $rows = db()->query(
-        'SELECT region, COUNT(wo_id) AS n FROM (
-            SELECT region, wo_id FROM master_relocation
-             WHERE region IS NOT NULL AND TRIM(region) <> \'\'
-            UNION ALL
-            SELECT region, wo_id FROM master_backbone
-             WHERE region IS NOT NULL AND TRIM(region) <> \'\'
-        ) g GROUP BY region'
-    )->fetchAll(PDO::FETCH_ASSOC);
-
-    $hasil = [];
-    foreach ($rows as $row) {
-        $hasil[(string) $row['region']] = (float) $row['n'];
-    }
-    return $hasil;
+    $kunci = $sumber === 'backbone' ? 'status_exclude_backbone' : 'status_exclude_fishbone';
+    return array_values((array) (config('relokasi_jabar')[$kunci] ?? []));
 }
 
-// Achievement per region: status achievement sesuai kolom masing-masing tabel.
-function relo_region_achievement_map(): array
+// Kondisi SQL "status BUKAN salah satu status exclude". Baris tanpa status (NULL) tetap dihitung.
+// $awalan = awalan nama placeholder (harus unik per query), $params diisi nilainya.
+function relo_sql_tidak_exclude(string $kolom, string $sumber, string $awalan, array &$params): string
 {
-    $r     = config('relokasi_jabar');
-    $hasil = [];
-
-    $pf  = [];
-    $inF = status_in($r['status_achievement_fishbone'], 'sf', $pf);
-    $st  = db()->prepare(
-        'SELECT region, COUNT(wo_id) AS n FROM master_relocation
-          WHERE region IS NOT NULL AND TRIM(region) <> \'\'
-            AND general_status IN (' . $inF . ')
-          GROUP BY region'
-    );
-    $st->execute($pf);
-    foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $row) {
-        $key = (string) $row['region'];
-        $hasil[$key] = ($hasil[$key] ?? 0.0) + (float) $row['n'];
+    $daftar = relo_status_exclude($sumber);
+    if (!$daftar) {
+        return '1=1';
     }
-
-    $pb  = [];
-    $inB = status_in($r['status_achievement_backbone'], 'sb', $pb);
-    $st  = db()->prepare(
-        'SELECT region, COUNT(wo_id) AS n FROM master_backbone
-          WHERE region IS NOT NULL AND TRIM(region) <> \'\'
-            AND status_bb IN (' . $inB . ')
-          GROUP BY region'
-    );
-    $st->execute($pb);
-    foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $row) {
-        $key = (string) $row['region'];
-        $hasil[$key] = ($hasil[$key] ?? 0.0) + (float) $row['n'];
-    }
-
-    return $hasil;
+    return '(' . $kolom . ' IS NULL OR TRIM(' . $kolom . ') NOT IN (' . status_in($daftar, $awalan, $params) . '))';
 }
 
-// Satu kartu ringkasan per region, diurutkan dari WO terbanyak.
-function ringkasan_relokasi_cards(): array
+// Kondisi SQL "Achieved": status berawalan 01, 02, atau 03 (lihat config achievement_awalan).
+// Awalan dibersihkan dari config (bukan input pengguna), lalu dipasang sebagai literal.
+function relo_sql_achieved(string $kolom): string
 {
-    $target = relo_region_target_map();
-    $ach    = relo_region_achievement_map();
-    $daftar = array_keys($target);
-
-    usort($daftar, static function (string $a, string $b) use ($target): int {
-        return ($target[$b] <=> $target[$a]) ?: strnatcasecmp($a, $b);
-    });
-
-    $out = [];
-    foreach ($daftar as $region) {
-        $t = (float) ($target[$region] ?? 0);
-        $a = (float) ($ach[$region] ?? 0);
-        $out[] = [
-            'kode'          => 'relokasi',
-            'nama'          => $region . ' Relocation',
-            'singkatan'     => 'RLO',
-            'warna'         => relo_region_warna($region),
-            'aktif'         => true,
-            'basis'         => 'Work Order (WO)',
-            'siap'          => true,
-            'semua_periode' => true,
-            'region'        => $region,
-            'query'         => ['region' => $region],
-            'target'        => $t,
-            'achievement'   => $a,
-            'sisa'          => max($t - $a, 0),
-            'persen'        => $t > 0 ? round($a / $t * 100, 1) : 0.0,
-        ];
+    $awalan = [];
+    foreach ((array) (config('relokasi_jabar')['achievement_awalan'] ?? []) as $a) {
+        $a = substr((string) preg_replace('/[^0-9A-Za-z]/', '', (string) $a), 0, 2);
+        if (strlen($a) === 2) {
+            $awalan[] = "'" . $a . "'";
+        }
     }
-    return $out;
+    if (!$awalan) {
+        return '1=0';
+    }
+    return 'LEFT(TRIM(' . $kolom . '), 2) IN (' . implode(',', $awalan) . ')';
+}
+
+// Target dan achievement Relocation untuk semua region sekaligus.
+//  - Backbone : master_backbone.status_bb, exclude 07. Drop dan 08. Not Required
+//  - Fishbone : master_relocation.general_status, exclude 07. Drop
+//  - Achieved : status 01 sampai 03
+function relo_ringkasan_hitung(): array
+{
+    $sumber = [
+        'backbone' => ['master_backbone',  'status_bb'],
+        'fishbone' => ['master_relocation', 'general_status'],
+    ];
+
+    $target = 0.0;
+    $ach    = 0.0;
+    foreach ($sumber as $kunci => $def) {
+        [$tabel, $kolom] = $def;
+        $p   = [];
+        $sql = 'SELECT COUNT(wo_id) AS target,
+                       COUNT(CASE WHEN ' . relo_sql_achieved($kolom) . ' THEN wo_id END) AS ach
+                FROM ' . $tabel . '
+                WHERE ' . relo_sql_tidak_exclude($kolom, $kunci, 'ex', $p);
+        $st = db()->prepare($sql);
+        $st->execute($p);
+        $row = $st->fetch(PDO::FETCH_ASSOC) ?: [];
+        $target += (float) ($row['target'] ?? 0);
+        $ach    += (float) ($row['ach'] ?? 0);
+    }
+
+    return ['target' => $target, 'achievement' => $ach];
 }
 
 // Summary -----------------------------------------------------------------
@@ -385,6 +359,11 @@ function ringkasan_tipe(string $kode, string $tahun, string $bulan): array
             $target = target_hfc_dismantle();
             $ach    = achievement_hfc_dismantle();
             break;
+        case 'relokasi':
+            $h      = relo_ringkasan_hitung();
+            $target = $h['target'];
+            $ach    = $h['achievement'];
+            break;
         default:
             return [];
     }
@@ -400,14 +379,6 @@ function data_ringkasan(string $tahun, string $bulan): array
 {
     $out = [];
     foreach (config('tipe') as $kode => $t) {
-        // Kartu relokasi dibuat otomatis dari nilai region di database.
-        if (($t['dinamis'] ?? '') === 'relokasi') {
-            foreach (ringkasan_relokasi_cards() as $card) {
-                $out[] = $card;
-            }
-            continue;
-        }
-
         $row = ['kode' => $kode, 'nama' => $t['nama'], 'singkatan' => $t['singkatan'], 'warna' => $t['warna'], 'aktif' => $t['aktif'], 'basis' => (string) ($t['basis'] ?? ''),
             'siap' => (bool) ($t['siap'] ?? true),
             'semua_periode' => !($t['ikut_filter'] ?? true)];
