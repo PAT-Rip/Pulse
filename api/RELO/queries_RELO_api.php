@@ -5,15 +5,15 @@ declare(strict_types=1);
 // Dua sumber data digabung menjadi satu bentuk:
 //   - backbone -> master_backbone, status dari status_bb, type dari `type`
 //   - fishbone -> master_relocation, status dari general_status, type dari project_type
-// Keduanya dibatasi region yang dipilih (default dari config).
+// Default: semua region. ?region=NamaRegion (valid) membatasi ke satu region.
 
 function relo_kunci_filter(): array
 {
     return ['vendor', 'city', 'type', 'phase', 'status'];
 }
 
-// Status yang tidak dihitung pada semua donut Relocation (donut utama dan donut kecil).
-// Dua status ini tidak berubah lagi, sehingga jika ikut dihitung achievement tidak akan 100%.
+// Status yang tidak dipilih pada filter Status default (kunjungan awal tanpa filter).
+// Perhitungan donut dan kartu Summary memakai aturan exclude per sumber (lihat relo_status_exclude()).
 function relo_status_exclude_donut(): array
 {
     return ['07. Drop', '08. Not Required'];
@@ -57,7 +57,7 @@ function relo_parse_filters(): array
     return $f;
 }
 
-// Semua status pada region ini kecuali yang dikecualikan (07. Drop, 08. Not Required).
+// Semua status pada region ini ('' = semua region) kecuali yang dikecualikan (07. Drop, 08. Not Required).
 // Baris tanpa status tetap ikut lewat nilai __null__ agar tidak hilang dari tampilan default.
 function relo_status_default(string $region): array
 {
@@ -66,11 +66,13 @@ function relo_status_default(string $region): array
         relo_status_exclude_donut()
     );
 
+    $pola = relo_region_pola($region);
+
     $st = db()->prepare(
         'SELECT DISTINCT `status` AS v FROM ' . relo_union_sql()
         . ' WHERE `status` IS NOT NULL AND TRIM(`status`) <> \'\' ORDER BY v LIMIT 100'
     );
-    $st->execute(['r1' => $region, 'r2' => $region]);
+    $st->execute(['r1' => $pola, 'r2' => $pola]);
 
     $hasil = [];
     while ($row = $st->fetch()) {
@@ -84,7 +86,7 @@ function relo_status_default(string $region): array
         'SELECT COUNT(*) FROM ' . relo_union_sql()
         . ' WHERE `status` IS NULL OR TRIM(`status`) = \'\''
     );
-    $st->execute(['r1' => $region, 'r2' => $region]);
+    $st->execute(['r1' => $pola, 'r2' => $pola]);
     if ((int) $st->fetchColumn() > 0) {
         $hasil[] = '__null__';
     }
@@ -92,6 +94,7 @@ function relo_status_default(string $region): array
     return $hasil;
 }
 
+// Param :r1 dan :r2 berisi pola LIKE dari relo_region_pola() ('%' = semua region).
 function relo_union_sql(): string
 {
     return '(SELECT \'backbone\' AS sumber,
@@ -126,7 +129,7 @@ function relo_union_sql(): string
                     plan_finish_date   AS plan_finish,
                     actual_finish_date AS actual_finish,
                     pid
-             FROM master_backbone WHERE region = :r1
+             FROM master_backbone WHERE COALESCE(region, \'\') LIKE :r1
              UNION ALL
              SELECT \'fishbone\' AS sumber,
                     wo_id,
@@ -160,14 +163,14 @@ function relo_union_sql(): string
                     NULL AS plan_finish,
                     NULL AS actual_finish,
                     pid
-             FROM master_relocation WHERE region = :r2) AS gabung';
+             FROM master_relocation WHERE COALESCE(region, \'\') LIKE :r2) AS gabung';
 }
 
 // Semua filter digabung AND; isi satu filter digabung OR.
 function relo_where(array $filters, array &$params, array $kecuali = []): string
 {
-    $region = (string) ($filters['region'] ?? config('relokasi_jabar')['region']);
-    $params = ['r1' => $region, 'r2' => $region];
+    $pola   = relo_region_pola((string) ($filters['region'] ?? ''));
+    $params = ['r1' => $pola, 'r2' => $pola];
     $bagian = [];
 
     $sumber = (string) ($filters['sumber'] ?? 'all');
@@ -583,8 +586,6 @@ function relo_tabel_data(array $filters, array $params, string $where): array
 
 function relo_detail_data(array $filters): array
 {
-    $cfg = config('relokasi_jabar');
-
     $params = [];
     $where  = relo_where($filters, $params);
 
@@ -594,19 +595,17 @@ function relo_detail_data(array $filters): array
     );
 
     // Donut: jumlah yang sudah ter-achieve vs sisanya.
-    // Universe Achieved sama dengan kartu Summary: Backbone memakai daftar
-    // status_achievement_backbone (status_bb), Fishbone memakai
-    // status_achievement_fishbone (general_status).
-    $p     = $params;
-    $inBb  = status_in((array) $cfg['status_achievement_backbone'], 'ab', $p);
-    $inFb  = status_in((array) $cfg['status_achievement_fishbone'], 'af', $p);
-    // Donut (utama dan kecil) tidak menghitung 07. Drop dan 08. Not Required.
-    $inEx        = status_in(relo_status_exclude_donut(), 'ex', $p);
-    $whereDonut  = $where . ' AND (`status` IS NULL OR TRIM(`status`) NOT IN (' . $inEx . '))';
+    // Aturan sama dengan kartu Summary:
+    //   - Achieved = status berawalan 01, 02, atau 03 (status_bb Backbone, general_status Fishbone).
+    //   - Backbone tidak menghitung 07. Drop dan 08. Not Required.
+    //   - Fishbone tidak menghitung 07. Drop.
+    $p          = $params;
+    $exBb       = relo_sql_tidak_exclude('`status`', 'backbone', 'exb', $p);
+    $exFb       = relo_sql_tidak_exclude('`status`', 'fishbone', 'exf', $p);
+    $whereDonut = $where . ' AND ((`sumber` = \'backbone\' AND ' . $exBb . ') OR (`sumber` = \'fishbone\' AND ' . $exFb . '))';
+    $achieved   = relo_sql_achieved('`status`');
     $st = db()->prepare(
-        'SELECT CASE WHEN (`sumber` = \'backbone\' AND `status` IN (' . $inBb . '))
-                       OR (`sumber` = \'fishbone\' AND `status` IN (' . $inFb . '))
-                     THEN \'Achieved\' ELSE \'Not Achieved\' END AS label,
+        'SELECT CASE WHEN ' . $achieved . ' THEN \'Achieved\' ELSE \'Not Achieved\' END AS label,
                 COUNT(*) AS n
          FROM ' . relo_union_sql() . ' WHERE ' . $whereDonut
         . ' GROUP BY label ORDER BY FIELD(label, \'Achieved\', \'Not Achieved\')'
@@ -630,7 +629,9 @@ function relo_detail_data(array $filters): array
     }
     $donut = relo_segment($barisDonut, ['#7A3B48', '#B8BDC9']);
     $donut['judul'] = 'Achievement';
-    $donut['ket']   = 'Achieved = ' . implode(', ', (array) $cfg['status_achievement_backbone']) . ' (same as the Summary card). Excludes ' . implode(', ', relo_status_exclude_donut()) . '.';
+    $donut['ket']   = 'Achieved = status 01 to 03 (same as the Summary card). Excludes '
+        . implode(', ', relo_status_exclude('backbone')) . ' for Backbone and '
+        . implode(', ', relo_status_exclude('fishbone')) . ' for Fishbone.';
 
     // Bar: komposisi general status (status_bb untuk backbone, general_status untuk fishbone).
     $st = db()->prepare(
@@ -651,12 +652,10 @@ function relo_detail_data(array $filters): array
     $bar['ket']   = 'status_bb for Backbone and general_status for Fishbone.';
 
     // Donut kecil kiri/kanan: persentase Achieved per type (Fishbone, Backbone).
-    // Achieved memakai daftar status yang sama dengan donut utama dan kartu Summary.
+    // Achieved dan exclude memakai aturan yang sama dengan donut utama dan kartu Summary.
     $st = db()->prepare(
         'SELECT `sumber`, COUNT(*) AS n,
-                COALESCE(SUM(CASE WHEN (`sumber` = \'backbone\' AND `status` IN (' . $inBb . '))
-                                    OR (`sumber` = \'fishbone\' AND `status` IN (' . $inFb . '))
-                                  THEN 1 ELSE 0 END), 0) AS a
+                COALESCE(SUM(CASE WHEN ' . $achieved . ' THEN 1 ELSE 0 END), 0) AS a
          FROM ' . relo_union_sql() . ' WHERE ' . $whereDonut . ' GROUP BY `sumber`'
     );
     $st->execute($p);
